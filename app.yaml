@@ -1,0 +1,41 @@
+# Databricks Forge — Airgapped / Single-Endpoint Configuration
+#
+# This config is resource-free on purpose. The customer wires up the
+# warehouse and serving endpoint via the Databricks Apps UI (Resources
+# tab) — see AIRGAP_DEPLOY.md. The two `valueFrom` references below
+# resolve to whatever resources the user attaches in the UI, as long as
+# the resource names are:
+#
+#   sql-warehouse      (SQL Warehouse,   permission: CAN_USE)
+#   serving-endpoint   (Serving endpoint, permission: CAN_QUERY)
+#
+# User-API scopes (sql, catalog.*:read, files.files, dashboards.genie)
+# are set on the app object via the UI Authorization tab.
+#
+# The SQLite database is ephemeral (resets on every restart/redeploy).
+
+command:
+  - "sh"
+  - "scripts/start.sh"
+
+env:
+  - name: DATABRICKS_WAREHOUSE_ID
+    valueFrom: sql-warehouse
+  - name: DATABRICKS_SERVING_ENDPOINT
+    valueFrom: serving-endpoint
+
+  # Airgap defaults (don't normally need to change).
+  - name: FORGE_APP_NAME
+    value: "forge-airgap"
+  - name: FORGE_SINGLE_ENDPOINT_MODE
+    value: "true"
+  - name: FORGE_SEED_BENCHMARKS
+    value: "false"
+  - name: FORGE_DEMO_MODE_ENABLED
+    value: "false"
+  - name: FORGE_DB_PATH
+    value: "/tmp/forge.db"
+  # Gentle concurrency cap for pay-per-token endpoints. Raise to 4–8 if
+  # your endpoint has provisioned throughput or a generous rate budget.
+  - name: LLM_MAX_CONCURRENT
+    value: "2"

@@ -1,0 +1,28 @@
+{
+  "user_api_scopes": [
+    "sql",
+    "catalog.catalogs:read",
+    "catalog.schemas:read",
+    "catalog.tables:read",
+    "files.files",
+    "dashboards.genie"
+  ],
+  "resources": [
+    {
+      "name": "sql-warehouse",
+      "description": "SQL Warehouse for UC metadata queries",
+      "sql_warehouse": {
+        "id": "<REPLACE_WITH_WAREHOUSE_ID>",
+        "permission": "CAN_USE"
+      }
+    },
+    {
+      "name": "serving-endpoint",
+      "description": "Chat endpoint for LLM calls",
+      "serving_endpoint": {
+        "name": "<REPLACE_WITH_ENDPOINT_NAME>",
+        "permission": "CAN_QUERY"
+      }
+    }
+  ]
+}
